@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us - NEHA Construction</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+
+ * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f8f9fa;
+  color: #333;
+  line-height: 1.6;
+  padding-top: 160px;
+  transition: padding-top 0.3s ease;
+}
+
+/* Header */
+.top-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background-color: #74C7B8;
+  transition: all 0.4s ease;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.info-part {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 50px;
+  transition: all 0.4s ease;
+}
+
+.logo img {
+  width: 150px;      /* Adjust to make logo bigger or smaller */
+  height: auto;       /* Maintain aspect ratio */
+  display: block;     /* Remove extra spacing */
+  transition: width 0.3s ease; /* Smooth resize if needed */
+}
+
+.header-contact-info {
+  display: flex;
+  gap: 10px;
+}
+.item1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.item1 i {
+  color: #0b1221;
+  font-size: 18px;
+  width: 20px;
+  text-align: center;
+}
+
+.item1 .highlight {
+  font-weight: 600;
+  color: #0b1221;
+}
+.social-icons1 {
+  display: flex;
+  gap: 15px;
+}
+
+.social-icon1 {
+  color: #0b1221;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.social-icon1:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Navigation */
+.main-nav {
+  background-color: #0b1221;
+  margin: 0 50px;
+  transition: all 0.4s ease;
+  border-radius: 10px;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 80px;
+  padding: 0 20px;
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-link {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 20px 0;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1rem;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #f7a323;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #fff;
+  width: 220px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(15px);
+  transition: all 0.3s ease;
+  z-index: 1000;
+  padding: 10px 0;
+}
+
+.dropdown:hover .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(5px);
+}
+
+.dropdown-item {
+  display: block;
+  padding: 12px 25px;
+  color: #333;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.dropdown-item:hover {
+  background-color: #f7a323;
+  color: #fff;
+  padding-left: 30px;
+}
+
+.quote-btn {
+  background: transparent;
+  color: #fff;
+  border: 2px solid #f7a323;
+  padding: 10px 25px;
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+}
+
+.quote-btn:hover {
+  background-color: #f7a323;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(247, 163, 35, 0.4);
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 6px;
+  padding: 5px;
+}
+
+.hamburger span {
+  width: 30px;
+  height: 3px;
+  background-color: #fff;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.mobile-menu {
+  position: fixed;
+  top: 160px;
+  left: -100%;
+  width: 100%;
+  height: calc(100vh - 160px);
+  background-color: #0b1221;
+  transition: all 0.4s ease;
+  z-index: 998;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-menu.active {
+  left: 0;
+}
+
+.mobile-nav-menu {
+  list-style: none;
+  margin-top: 20px;
+}
+
+.mobile-nav-item {
+  margin-bottom: 15px;
+}
+
+.mobile-nav-link {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1.2rem;
+  display: block;
+  padding: 15px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.mobile-nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #f7a323;
+}
+
+.mobile-dropdown-menu {
+  padding-left: 25px;
+  margin-top: 10px;
+  display: none;
+}
+
+.mobile-dropdown-menu.active {
+  display: block;
+}
+
+.mobile-dropdown-item {
+  display: block;
+  padding: 12px 15px;
+  color: #ccc;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+}
+
+.mobile-dropdown-item:hover {
+  color: #f7a323;
+}
+
+.mobile-contact-info {
+  margin-top: 30px;
+  padding: 20px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+
+.mobile-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+  color: #fff;
+}
+
+.mobile-contact-item i {
+  color: #f7a323;
+  font-size: 1.2rem;
+  width: 25px;
+}
+
+.mobile-social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.mobile-social-icon {
+  color: #fff;
+  font-size: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.mobile-social-icon:hover {
+  color: #f7a323;
+  transform: translateY(-3px);
+}
+
+.content-placeholder {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.placeholder-card {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease;
+}
+
+.placeholder-card:hover {
+  transform: translateY(-5px);
+}
+
+.placeholder-card h3 {
+  color: #0b1221;
+  margin-bottom: 15px;
+  font-size: 1.4rem;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .info-part {
+    padding: 12px 30px;
+  }
+  .main-nav {
+    margin: 0 20px;
+  }
+  .nav-menu {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-top: 120px;
+  }
+  .info-part,
+  .contact-info,
+  .social-icons,
+  .quote-btn {
+    display: none;
+  }
+  .main-nav {
+    margin: 0;
+    border-radius: 0;
+  }
+  .nav-menu {
+    display: none;
+  }
+  .hamburger {
+    display: flex;
+  }
+  .hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+  }
+  .hamburger.active span:nth-child(2) {
+    opacity: 0;
+  }
+  .hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(8px, -7px);
+  }
+  .mobile-menu {
+    top: 60px;
+    height: calc(100vh - 60px);
+  }
+}
+
+@media (max-width: 480px) {
+  .logo {
+    font-size: 1.5rem;
+  }
+ 
+  
+  h1 {
+    font-size: 1.8rem;
+  }
+  .content-placeholder {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Scroll shrink effect */
+.scrolled .info-part {
+  opacity: 0;
+  height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.scrolled .main-nav {
+  margin: 0;
+  border-radius: 0;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.scrolled .logo {
+  font-size: 1.2rem;
+}
+
+ .content {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        /* Footer Styles */
+        footer {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 60px 0 20px;
+            position: relative;
+        }
+
+        .footer-container {
+            max-width: auto;
+            margin: 0 auto;
+            padding: 70px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .footer-section {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .footer-heading {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-heading::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: #ff7b00;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-item1 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .contact-item1 i {
+            color: #ff7b00;
+            font-size: 18px;
+            width: 24px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #333;
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            background-color: #ff7b00;
+            transform: translateY(-3px);
+        }
+
+        .useful-links {
+            list-style-type: none;
+        }
+
+        .useful-links li {
+            margin-bottom: 12px;
+        }
+
+        .useful-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: block;
+            padding: 5px 0;
+        }
+
+        .useful-links a:hover {
+            color: #ff7b00;
+            transform: translateX(5px);
+        }
+
+        .map-container {
+            height: 200px;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #2a2a2a;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: grayscale(20%) invert(90%) contrast(85%);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 40px;
+            border-top: 1px solid #333;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* Floating Buttons */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 95px;
+            right: 25px;
+            width: 60px;
+            height: 60px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 100;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+           
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 25px;
+            width: 50px;
+            height: 50px;
+            background-color: #ff7b00;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 100;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+            text-decoration: none;
+        }
+
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            background-color: #ff9500;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-section:last-child {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-section:last-child {
+                grid-column: span 1;
+            }
+            
+            .map-container {
+                height: 180px;
+            }
+        }
+
+/* =========================================
+   Reset & Base Styles
+========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #f8f9fa;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* =========================================
+   Container
+========================================= */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* =========================================
+   Header Banner
+========================================= */
+.top-banner {
+      background-color: #7edfc6;
+      padding: 80px 0 60px;
+      text-align: center;
+      margin-top: -40px;
+    }
+
+    .top-banner h1 {
+      font-size: 3.3rem;
+      font-weight: 900;
+      color: #0b1221;
+      margin-bottom: 15px;
+    }
+
+    .breadcrumb {
+      font-size: 1.2rem;
+      color: #0b1221;
+    }
+
+    .breadcrumb a {
+      color: #0b1221;
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      color: white;
+    }
+
+    .breadcrumb span {
+      margin: 0 10px;
+    }
+
+/* =========================================
+   Welcome Section
+========================================= */
+.welcome-section {
+    padding: 80px 0;
+}
+
+.welcome-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.welcome-text h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #0b1221;
+    margin-bottom: 15px;
+}
+
+.experience-badge {
+    display: inline-block;
+    background-color: #f7a323;
+    color: white;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.welcome-text p {
+    color: #555;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+}
+
+.welcome-image {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.welcome-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* =========================================
+   Stats Section
+========================================= */
+.stats-section {
+    padding: 80px 0;
+    background-color: #f9f9f9;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 10px;
+    padding: 40px 20px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 1.8rem;
+    color: white;
+}
+
+.stat-card:nth-child(1) .stat-icon { background-color: #0b1221; }
+.stat-card:nth-child(2) .stat-icon { background-color: #f7a323; }
+.stat-card:nth-child(3) .stat-icon { background-color: #64d3c2; }
+.stat-card:nth-child(4) .stat-icon { background-color: #ff6b6b; }
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #0b1221;
+    margin-bottom: 10px;
+}
+
+.stat-label {
+    font-size: 1.1rem;
+    color: #555;
+    font-weight: 500;
+}
+
+/* =========================================
+   Company Strength Section
+========================================= */
+.strength-section {
+    padding: 80px 0;
+}
+
+.strength-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: start;
+}
+
+.strength-text-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.strength-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #0b1221;
+    margin-bottom: 20px;
+}
+
+.strength-title span {
+    color: #64d3c2;
+}
+
+.strength-text {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 40px;
+    line-height: 1.8;
+}
+
+/* Features */
+.strength-features {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.feature-icon {
+    width: 50px;
+    height: 50px;
+    background-color: #e8f9f7;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64d3c2;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.feature-text h4 {
+    font-size: 1.2rem;
+    color: #0b1221;
+    margin-bottom: 5px;
+}
+
+.feature-text p {
+    color: #555;
+    font-size: 0.95rem;
+}
+
+/* CEO Signature */
+.ceo-signature {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.ceo-name {
+    font-weight: 600;
+    color: #0b1221;
+    margin-bottom: 5px;
+}
+
+.ceo-title {
+    color: #64d3c2;
+    font-size: 0.9rem;
+}
+
+/* Image Column */
+.strength-image {
+   display: flex;
+   justify-content: center;
+  
+}
+.strength-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    
+}
+
+/* =========================================
+   Callback Section
+========================================= */
+.callback-section {
+    background-color: #dbdee1;
+    padding: 80px 0;
+    text-align: center;
+}
+
+.callback-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #0b1221;
+    margin-bottom: 20px;
+}
+
+.callback-text {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 30px;
+    line-height: 1.8;
+}
+
+.about-quote-btn {
+    background-color: #0b1221;
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.about-quote-btn:hover {
+    background-color: #f7a323;
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   FAQ Section
+========================================= */
+.faq-section {
+    padding: 80px 0;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #0b1221;
+    margin-bottom: 15px;
+}
+
+.section-subtitle {
+    color: #555;
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.faq-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.faq-item {
+    margin-bottom: 15px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+.faq-question {
+    background-color: white;
+    padding: 20px 25px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    color: #0b1221;
+    transition: background-color 0.3s;
+}
+
+.faq-question:hover {
+    background-color: #f5f5f5;
+}
+
+.faq-question i {
+    transition: transform 0.3s;
+}
+
+.faq-answer {
+    background-color: #f9f9f9;
+    padding: 0 25px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s, padding 0.3s;
+}
+
+.faq-item.active .faq-answer {
+    padding: 20px 25px;
+    max-height: 500px;
+}
+
+.faq-item.active .faq-question i {
+    transform: rotate(180deg);
+}
+
+
+/* =========================================
+   Responsive
+========================================= */
+@media (max-width: 992px) {
+    .welcome-content,
+    .strength-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .strength-features {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .top-banner { 
+      padding: 60px 0 40px; 
+      
+    }
+    .top-banner h1 { font-size: 2.5rem; 
+      
+    }
+    .welcome-section, .stats-section, .strength-section, .callback-section, .faq-section {
+      padding: 60px 0; 
+      
+    }
+    .welcome-text h2 { font-size: 2rem; 
+      
+    }
+    .strength-title, .section-title { 
+      font-size: 2rem; 
+      
+    }
+    .callback-title { 
+      font-size: 1.8rem; 
+      
+    }
+}
+
+@media (max-width: 576px) {
+    .stats-grid { 
+      grid-template-columns: 1fr; 
+      
+    }
+    .top-banner h1 { 
+      font-size: 2rem; 
+      
+    }
+    .welcome-text h2,
+    .strength-title,
+    .section-title { 
+      font-size: 1.8rem; 
+      
+    }
+    .callback-title { 
+      font-size: 1.6rem; 
+      
+    }
+    .stat-number { 
+      font-size: 2rem; 
+      
+    }
+}
+
+</style>
+</head>
+<body>
+
+    <header class="top-header" id="topHeader">
+<div class="info-part" id="infoPart">
+ <div class="logo">
+    <img src="img\logo-1.png" alt="NEHA Construction Logo">
+</div>
+    <div class="header-contact-info">
+        <div class="item1"><i class="fas fa-phone"></i> <span>Call / WhatsApp: <span class="highlight">+6583803515</span></span></div>
+        <div class="item1"><i class="fas fa-envelope"></i> <span>Email: <span class="highlight">inquiry@example.sg</span></span></div>
+    </div>
+    <div class="social-icons">
+        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+    </div>
+</div>
+<nav class="main-nav" id="mainNav">
+<div class="nav-container">
+    <ul class="nav-menu">
+        <li class="nav-item"><a href="index.html" class="nav-link">HOME</a></li>
+        <li class="nav-item"><a href="aboutUs.html" class="nav-link active" class="nav-link">ABOUT US</a></li>
+        <li class="nav-item"><a href="project.html" class="nav-link">PROJECTS</a></li>
+        <li class="nav-item dropdown">
+            <a href="service.html" class="nav-link">SERVICES <i class="fas fa-chevron-down"></i></a>
+            <div class="dropdown-menu">
+                <a href="#" class="dropdown-item">Residential Construction</a>
+                <a href="#" class="dropdown-item">Commercial Construction</a>
+                <a href="#" class="dropdown-item">Renovation Services</a>
+                <a href="#" class="dropdown-item">Interior Design</a>
+            </div>
+        </li>
+        <li class="nav-item"><a href="contactUs.html" class="nav-link">CONTACT</a></li>
+    </ul>
+    <button class="quote-btn">GET A QUOTE</button>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</div>
+</nav>
+</header>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+<ul class="mobile-nav-menu">
+    <li class="mobile-nav-item"><a href="index.html" class="nav-link active" class="mobile-nav-link">HOME</a></li>
+    <li class="mobile-nav-item"><a href="aboutUs.html" class="nav-link active"  class="mobile-nav-link">ABOUT US</a></li>
+    <li class="mobile-nav-item"><a href="project.html" class="mobile-nav-link">PROJECTS</a></li>
+    <li class="mobile-nav-item">
+        <a href="service.html" class="mobile-nav-link" id="mobileServices">SERVICES <i class="fas fa-chevron-down"></i></a>
+        <div class="mobile-dropdown-menu" id="mobileDropdown">
+            <a href="#" class="mobile-dropdown-item">Residential Construction</a>
+            <a href="#" class="mobile-dropdown-item">Commercial Construction</a>
+            <a href="#" class="mobile-dropdown-item">Renovation Services</a>
+            <a href="#" class="mobile-dropdown-item">Interior Design</a>
+        </div>
+    </li>
+    <li class="mobile-nav-item"><a href="contactUs.html" class="mobile-nav-link">CONTACT</a></li>
+</ul>
+<div class="mobile-contact-info">
+    <div class="mobile-contact-item"><i class="fas fa-phone"></i> +6583803515</div>
+    <div class="mobile-contact-item"><i class="fas fa-envelope"></i> inquiry@example.sg</div>
+</div>
+<div class="mobile-social-icons">
+    <a href="#" class="mobile-social-icon"><i class="fab fa-facebook-f"></i></a>
+    <a href="#" class="mobile-social-icon"><i class="fab fa-youtube"></i></a>
+    <a href="#" class="mobile-social-icon"><i class="fab fa-instagram"></i></a>
+    <a href="#" class="mobile-social-icon"><i class="fab fa-tiktok"></i></a>
+</div>
+<button class="quote-btn" style="margin:30px auto;width:80%;">GET A QUOTE</button>
+</div>
+
+
+
+<!-- Header Banner -->
+<section class="top-banner">
+    <div class="container">
+        <h1>About Us</h1>
+        <div class="breadcrumb">
+            <a href="#">Home</a><span>/</span><a href="#">About Us</a>
+        </div>
+    </div>
+</section>
+
+<!-- Welcome Section -->
+<section class="welcome-section">
+    <div class="container">
+        <div class="welcome-content">
+            <div class="welcome-image">
+                <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Construction Site">
+            </div>
+            <div class="welcome-text">
+                <h2>Welcome to NEHA Construction</h2>
+                <div class="experience-badge">10+ Years of Experience</div>
+                <p>NEHA Construction is a leading construction company in Singapore with a reputation for excellence, reliability, and professionalism. Our team of skilled professionals is dedicated to delivering high-quality construction services that exceed client expectations.</p>
+                    <p>We specialize in residential and commercial construction, renovation services, and interior design. Our commitment to quality craftsmanship, attention to detail, and timely project completion has earned us the trust of numerous satisfied clients across Singapore.</p>
+                    <p>At NEHA Construction, we believe in building lasting relationships with our clients through transparent communication, innovative solutions, and unwavering commitment to excellence.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card"><div class="stat-icon"><i class="fas fa-hard-hat"></i></div><div class="stat-number" data-count="150">0</div><div class="stat-label">Expert Workers</div></div>
+            <div class="stat-card"><div class="stat-icon"><i class="fas fa-smile"></i></div><div class="stat-number" data-count="500">0</div><div class="stat-label">Happy Clients</div></div>
+            <div class="stat-card"><div class="stat-icon"><i class="fas fa-project-diagram"></i></div><div class="stat-number" data-count="350">0</div><div class="stat-label">Completed Projects</div></div>
+            <div class="stat-card"><div class="stat-icon"><i class="fas fa-tasks"></i></div><div class="stat-number" data-count="45">0</div><div class="stat-label">Running Projects</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- Company Strength Section -->
+<section class="strength-section">
+    <div class="container">
+        <div class="strength-content">
+            <div class="strength-text-content">
+                <h2 class="strength-title">We are the <span>Leader</span> in Construction Industry in Singapore</h2>
+                <p class="strength-text">With our unwavering commitment to quality and consistency, we have established ourselves as a trusted name in Singapore's construction industry. Our specialized approach ensures that every project meets the highest standards of excellence.</p>
+                <div class="strength-features">
+                    <div class="feature-item"><div class="feature-icon"><i class="fas fa-clipboard-check"></i></div><div class="feature-text"><h4>Perfect Planning</h4><p>Detailed project planning...</p></div></div>
+                    <div class="feature-item"><div class="feature-icon"><i class="fas fa-users"></i></div><div class="feature-text"><h4>Professional Workers</h4><p>Skilled and experienced...</p></div></div>
+                    <div class="feature-item"><div class="feature-icon"><i class="fas fa-shield-alt"></i></div><div class="feature-text"><h4>Priority on Safety</h4><p>Strict adherence to safety...</p></div></div>
+                    <div class="feature-item"><div class="feature-icon"><i class="fas fa-pencil-ruler"></i></div><div class="feature-text"><h4>Skilled Designers</h4><p>Creative and technical expertise...</p></div></div>
+                </div>
+                <div class="ceo-signature">
+                    <p class="ceo-name">John Smith</p>
+                    <p class="ceo-title">CEO & Founder, NEHA Construction</p>
+                </div>
+            </div>
+            <div class="strength-image">
+                <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Construction Site">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Callback Section -->
+<section class="callback-section">
+    <div class="container">
+        <div class="callback-content">
+            <h2 class="callback-title">REQUEST A CALL BACK</h2>
+            <p class="callback-text">Feel free to contact us for your customized Design, Consultancy, Idea or Discussion about your project</p>
+            <button class="about-quote-btn">Get A Quote</button>
+        </div>
+    </div>
+</section>
+
+        <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">You May Ask</h2>
+                <p class="section-subtitle">Frequently asked questions about our construction services</p>
+            </div>
+            
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Are you insured and licensed?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we are fully licensed and insured. We carry comprehensive liability insurance and all our workers are covered by workers' compensation insurance for your peace of mind.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Do you work with architects and designers?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolutely. We frequently collaborate with architects and interior designers to bring our clients' visions to life. We can work with your existing design team or recommend trusted professionals.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        How long does it take to get an estimate?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We typically provide a detailed estimate within 3-5 business days after assessing your project requirements. For more complex projects, it may take up to a week.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What is your typical project timeline?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Project timelines vary depending on scope and complexity. A standard home renovation may take 4-8 weeks, while new construction projects typically range from 6 months to a year. We provide detailed timelines during the planning phase.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Do you provide warranty for your work?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we offer a comprehensive warranty on all our workmanship. The specific terms vary by project type but typically cover defects in workmanship for 1-2 years following project completion.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    </div>
+</section>
+
+
+
+<footer>
+        <div class="footer-container">
+            <!-- Office Contact Section -->
+            <div class="footer-section">
+                <h3 class="footer-heading">Office Contact</h3>
+                <div class="contact-info">
+                    <div class="contact-item1">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>123 Business Ave, Suite 500, New York, NY 10001</span>
+                    </div>
+                    <div class="contact-item1">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>+1 (555) 123-4567</span>
+                    </div>
+                    <div class="contact-item1">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>+1 (555) 987-6543</span>
+                    </div>
+                    <div class="contact-item1">
+                        <i class="fas fa-envelope"></i>
+                        <span>info@companyname.com</span>
+                    </div>
+                </div>
+                <div class="social-icons">
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+
+            <!-- Useful Pages Section -->
+            <div class="footer-section">
+                <h3 class="footer-heading">Useful Pages</h3>
+                <ul class="useful-links">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Reinstatement Service</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Painting Service</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> False Ceiling Service</a></li>
+                </ul>
+            </div>
+
+            <!-- Location Section -->
+            <div class="footer-section">
+                <h3 class="footer-heading">Location</h3>
+                <div class="map-container">
+                    <!-- Embedded Google Map -->
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3645.0119890514246!2d90.71396467605265!3d23.93148388448577!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x37543135ffae4049%3A0xacf9fa079a1a6127!2sD%26D%20Academy!5e0!3m2!1sen!2sbd!4v1727434186790!5m2!1sen!2sbd" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="copyright">
+            © CompanyName, All Rights Reserved.
+        </div>
+    </footer>
+  <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/1234567890" target="_blank" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+<script>
+// Counter Animation
+function animateCounters() {
+    const counters = document.querySelectorAll('.stat-number');
+    const speed = 200;
+    counters.forEach(counter => {
+        const target = parseInt(counter.getAttribute('data-count'));
+        const increment = target / speed;
+        let current = 0;
+        const updateCounter = () => {
+            if(current < target) { current += increment; counter.textContent = Math.ceil(current); setTimeout(updateCounter, 10); }
+            else { counter.textContent = target; }
+        }
+        updateCounter();
+    });
+}
+// Intersection Observer
+const statsSection = document.querySelector('.stats-section');
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if(entry.isIntersecting){ animateCounters(); observer.unobserve(entry.target); }});
+},{ threshold: 0.5 });
+observer.observe(statsSection);
+
+// FAQ Accordion
+const faqItems = document.querySelectorAll('.faq-item');
+faqItems.forEach(item => {
+    const question = item.querySelector('.faq-question');
+    question.addEventListener('click', () => {
+        faqItems.forEach(otherItem => { if(otherItem !== item) otherItem.classList.remove('active'); });
+        item.classList.toggle('active');
+    });
+});
+
+// Quote Button
+document.querySelector('.quote-btn').addEventListener('click', () => {
+    alert('Thank you! A representative will contact you shortly.');
+});
+
+
+
+
+
+
+const topHeader=document.getElementById('topHeader');
+const hamburger=document.getElementById('hamburger');
+const mobileMenu=document.getElementById('mobileMenu');
+const mobileServices=document.getElementById('mobileServices');
+const mobileDropdown=document.getElementById('mobileDropdown');
+
+window.addEventListener('scroll',()=>{
+    if(window.scrollY>50){
+        topHeader.classList.add('scrolled');
+        body.style.paddingTop='120px';
+    }else{
+        topHeader.classList.remove('scrolled');
+        body.style.paddingTop='160px';
+    }
+});
+
+hamburger.addEventListener('click',()=>{
+    hamburger.classList.toggle('active');
+    mobileMenu.classList.toggle('active');
+    document.body.style.overflow=mobileMenu.classList.contains('active')?'hidden':'auto';
+});
+
+mobileServices.addEventListener('click',(e)=>{
+    e.preventDefault();
+    mobileDropdown.classList.toggle('active');
+    const icon=mobileServices.querySelector('i');
+    icon.classList.toggle('fa-chevron-down');
+    icon.classList.toggle('fa-chevron-up');
+});
+
+document.addEventListener('click',(e)=>{
+    if(window.innerWidth<=768&&!e.target.closest('.nav-container')&&!e.target.closest('.mobile-menu')&&mobileMenu.classList.contains('active')){
+        hamburger.classList.remove('active');
+        mobileMenu.classList.remove('active');
+        document.body.style.overflow='auto';
+    }
+});
+
+// Back to top functionality
+        const backToTopButton = document.querySelector('.back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('active');
+            } else {
+                backToTopButton.classList.remove('active');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        // WhatsApp functionality
+        document.getElementById('sendWhatsApp').addEventListener('click', function() {
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            // Validate required fields
+            if (!name || !phone || !message) {
+                alert('Please fill in all required fields (Name, Phone, Message)');
+                return;
+            }
+            
+            // Format the message for WhatsApp
+            let whatsappMessage = `Hello, my name is ${name}.`;
+            whatsappMessage += `\nPhone: ${phone}`;
+            if (email) {
+                whatsappMessage += `\nEmail: ${email}`;
+            }
+            whatsappMessage += `\n\nMessage: ${message}`;
+            
+            // Encode the message for URL
+            const encodedMessage = encodeURIComponent(whatsappMessage);
+            
+            // Open WhatsApp with pre-filled message
+            window.open(`https://wa.me/6583803515?text=${encodedMessage}`, '_blank');
+        });
+        
+        // WhatsApp Now button
+        document.getElementById('whatsappNow').addEventListener('click', function() {
+            const defaultMessage = encodeURIComponent("Hello, I'm interested in your construction services. Can you provide more information?");
+            window.open(`https://wa.me/6583803515?text=${defaultMessage}`, '_blank');
+        });
+        
+        // Form validation
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const message = document.getElementById('message').value;
+            
+            if (!name || !phone || !message) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            // In a real implementation, you would send the form data to a server
+            alert('Thank you for your message! We will get back to you soon.');
+            document.getElementById('contactForm').reset();
+        });
+</script>
+
+
+
+
+</body>
+</html>
